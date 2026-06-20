@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI comboText;
 
+    [Header("Effect")]
+    public HitRingEffect hitRingEffect;
+
     private float resultTimer = 0f;
 
     private void Awake()
@@ -57,6 +60,14 @@ public class GameManager : MonoBehaviour
         {
             combo = 0;
             ShowResult(side + " MISS");
+        }
+
+        if (judgeType == JudgeType.Perfect || judgeType == JudgeType.Good)
+        {
+            if (hitRingEffect != null)
+            {
+                hitRingEffect.Play(side);
+            }
         }
 
         UpdateUI();

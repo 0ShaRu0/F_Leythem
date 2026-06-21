@@ -9,12 +9,22 @@ public class InputManager : MonoBehaviour
 
         if (Keyboard.current.jKey.wasPressedThisFrame)
         {
-            NoteMovement.TryHit(NoteSide.Red);
+            bool hitLongNote = LongNoteMovement.TryStartHold(NoteSide.Red);
+
+            if (!hitLongNote)
+            {
+                NoteMovement.TryHit(NoteSide.Red);
+            }
         }
 
         if (Keyboard.current.fKey.wasPressedThisFrame)
         {
-            NoteMovement.TryHit(NoteSide.Blue);
+            bool hitLongNote = LongNoteMovement.TryStartHold(NoteSide.Blue);
+
+            if (!hitLongNote)
+            {
+                NoteMovement.TryHit(NoteSide.Blue);
+            }
         }
     }
 }
